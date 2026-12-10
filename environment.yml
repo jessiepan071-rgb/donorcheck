@@ -1,0 +1,14 @@
+# conda / micromamba environment: micromamba env create -f environment.yml && micromamba activate donorcheck
+name: donorcheck
+channels: [conda-forge, bioconda]
+dependencies:
+  - python>=3.10
+  - numpy>=1.22
+  - pandas>=1.4
+  - scipy>=1.8
+  - minimap2=2.31
+  - samtools=1.22.1
+  - sra-tools=3.4.1
+  - pip
+  - pip:
+      - .

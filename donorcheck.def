@@ -1,0 +1,17 @@
+# Apptainer / Singularity definition (same contents as the Dockerfile). Build: apptainer build donorcheck.sif donorcheck.def
+Bootstrap: docker
+From: mambaorg/micromamba:1.5.10
+
+%files
+    . /opt/donorcheck
+
+%post
+    micromamba install -y -n base -c conda-forge -c bioconda python=3.12 minimap2=2.31 samtools=1.22.1 sra-tools=3.4.1 pip
+    micromamba run -n base pip install --no-cache-dir /opt/donorcheck
+    micromamba clean -a -y
+
+%environment
+    export PATH=/opt/conda/bin:$PATH
+
+%runscript
+    exec donorcheck "$@"
